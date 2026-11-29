@@ -12,7 +12,7 @@ The current project focuses on deploying a self-hosted family media server using
 
 ![Physical Acer media server on a laptop stand with Ethernet adapter and external optical drive](04-Media-Server-Deployment/images/server-setup.jpg)
 
-The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet connection and an external USB optical drive for CD imports.
+The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet connection and an ORIGBELIE BT524 external USB optical drive for CD imports.
 
 ## Learning Objectives
 
@@ -54,6 +54,14 @@ The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet con
 | Hostname | media-server |
 | Firmware | UEFI |
 | Secure Boot | Enabled |
+
+### Optical Drive
+
+| Component | Specification |
+|---|---|
+| Model | ORIGBELIE BT524 |
+| Interface | USB-A (USB 3.0) |
+| Use | Audio CD reading and extraction |
 
 ### Networking Equipment
 
