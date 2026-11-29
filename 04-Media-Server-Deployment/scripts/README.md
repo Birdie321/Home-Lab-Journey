@@ -35,7 +35,7 @@ The script writes two separate ALBUMARTIST tags to each file in this example. Af
 
 ![Labelled screenshot of the compilation album artist list and individual track artist credit](images/album-artists-annotated.png)
 
-The upper section shows the album-level artist credits produced by the script. The lower section shows the original artist credit of an individual song, which the script preserves. The screenshot is cropped to exclude album cover artwork.
+The blue annotation identifies the album-level ALBUMARTIST credits updated by the script. The green annotation identifies the original ARTIST credit of an individual song, which the script preserves. The workflow panel summarises the process for future revision.
 
 ## Requirements
 
