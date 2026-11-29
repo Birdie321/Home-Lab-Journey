@@ -219,7 +219,7 @@ Selected a matching release entry before completing the missing genre manually. 
 
 ### Reusable automation utility
 
-[album-artists.sh](../scripts/album-artists.sh) and [usage guide](../scripts/README.md)
+[album-artists.sh](scripts/album-artists.sh) and [usage guide](scripts/README.md)
 
 The script reads artist credits, previews the proposed tags and requests explicit confirmation. It does not re-encode audio.
 

@@ -31,6 +31,12 @@ The script writes two separate ALBUMARTIST tags to each file in this example. Af
 
 **Remember:** From inside the compilation album directory, run `~/scripts/album-artists.sh .`. The dot represents the current directory. Review the preview before confirming.
 
+### Visual example in Jellyfin
+
+![Labelled screenshot of the compilation album artist list and individual track artist credit](images/album-artists-annotated.png)
+
+The upper section shows the album-level artist credits produced by the script. The lower section shows the original artist credit of an individual song, which the script preserves. The screenshot is cropped to exclude album cover artwork.
+
 ## Requirements
 
 Ubuntu/Linux, Bash, metaflac (FLAC utilities), and write access to the selected album files.
@@ -75,4 +81,4 @@ flac -t -- *.flac
 
 Version 1.0 intentionally replaces existing ALBUMARTIST tags. It does not back up files, validate every track has a nonempty ARTIST field, guarantee atomic changes across files, recurse into subdirectories, or split featured-artist credits. A failed update can leave a partially modified album. Use only with the intended compilation folder. Future improvements should include dry-run options, individual tag checks, backups, and tests on disposable fixtures.
 
-See [Day 6 documentation](../04-Media-Server-Deployment/Day-006-Multi-Device-Administration-and-Bash-Automation.md).
+See [Day 6 documentation](../Day-006-Multi-Device-Administration-and-Bash-Automation.md).
