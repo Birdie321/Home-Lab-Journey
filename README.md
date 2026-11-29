@@ -143,7 +143,9 @@ The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet con
 | Desktop SSH administration over Tailscale | 28 November 2026 |
 | HP laptop SSH authorisation and concurrent sessions | 29 November 2026 |
 | Jellyfin private access troubleshooting | 29 November 2026 |
-| Four additional CDs imported (78 tracks) | 29 November 2026 |
+| Six additional CDs imported (101 tracks) | 29 November 2026 |
+| HP laptop SSH verified from a separate network | 29 November 2026 |
+| Live CPU temperature and system health verification | 29 November 2026 |
 | Reusable Bash metadata automation | 29 November 2026 |
 
 ## Technical Skills Developed
@@ -174,7 +176,7 @@ The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet con
 
 ## Current Milestone
 
-Successfully deployed a self-hosted family media server with verified local and private remote streaming, standard user access and headless operation. The cumulative documented music library contains 109 FLAC tracks, including 78 imported on Day 6. Desktop and HP laptop SSH access over Tailscale are verified, including concurrent sessions. Jellyfin access was restored through device-specific LAN classification, and a reusable Bash metadata utility has been developed and tested.
+Successfully deployed a self-hosted family media server with verified local and private remote streaming, standard user access and headless operation. The cumulative documented music library contains 132 FLAC tracks, including 101 imported across six CDs on Day 6. Desktop and HP laptop SSH access over Tailscale are verified, including concurrent sessions and an HP laptop connection from a separate network. Jellyfin access was restored through device-specific LAN classification, and a reusable Bash metadata utility has been developed and tested.
 
 ### Upcoming Tasks
 
@@ -184,6 +186,7 @@ Successfully deployed a self-hosted family media server with verified local and 
 - [x] Configure media storage and libraries.
 - [x] Implement secure remote access using Tailscale.
 - [x] Complete HP laptop SSH authentication.
+- [x] Verify remote SSH from a separate network.
 - [x] Expand the music library and add artwork.
 - [x] Develop reusable Bash metadata automation.
 - [ ] Verify service persistence and access policies.

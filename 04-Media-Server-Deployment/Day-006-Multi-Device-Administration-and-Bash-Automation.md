@@ -3,7 +3,7 @@
 **Date:** 29 November 2026  
 **Project:** Home Lab Journey  
 **Phase:** Self-Hosted Media Server  
-**Status:** Completed (session checkpoint)
+**Status:** Completed (afternoon and evening sessions)
 
 ## 1. Objective
 
@@ -30,7 +30,7 @@ Extend secure administration to a second Windows computer, troubleshoot private 
 - Located the HP laptop's existing SSH key pair in PowerShell and transferred only the public key to the desktop.
 - Appended the laptop public key to the server's authorised keys without removing the desktop key or enabling password authentication.
 - Verified two concurrent SSH sessions using `who`.
-- Imported four audio CDs with manual CDDB metadata and FLAC encoding.
+- Imported six audio CDs using MusicBrainz or manual CDDB metadata and FLAC encoding.
 - Verified file integrity using `flac -t`.
 - Converted scanned front and back covers to JPEG, transferred them with SCP, renamed files during transfer and reused artwork with local `cp`.
 - Checked media ownership and permissions; the Jellyfin group retained access.
@@ -38,6 +38,17 @@ Extend secure administration to a second Windows computer, troubleshoot private 
 - Verified Jellyfin access from both computers, including through the Tailscale address.
 - Inspected embedded artist tags and automated compilation-specific album artist tagging.
 - Created, permissioned and tested a reusable Bash script on the physical server.
+
+### Evening session: remote administration and additional media
+
+- Connected from the HP laptop to the server through Tailscale while on a different network, verifying SSH key authentication beyond the home LAN.
+- Inspected the SSH login health summary and ran `sensors` for direct CPU and chipset readings.
+- Re-established desktop SSH after a failed passphrase/authentication attempt by reopening PowerShell. No server settings or SSH keys were changed.
+- Imported U2's 12-track album using MusicBrainz entry 2, manually supplied the missing Rock genre and retained the 2000 release year.
+- Imported Seal II using manually entered CDDB metadata after MusicBrainz reported a busy server. Set the original release year to 1994 and genre to Pop.
+- Used single-artist extraction mode for both albums, added explicit ALBUMARTIST tags with metaflac and practised directory navigation and optical drive ejection.
+- Converted scanned PDF covers to JPEG, transferred them with SCP and renamed duplicate download filenames during transfer. Checked group ownership and permissions on the server.
+- Verified both albums in Jellyfin; the Seal II album page displayed all 11 tracks and the scanned collection cover.
 
 ### Media imports
 
@@ -47,9 +58,11 @@ Extend secure administration to a second Windows computer, troubleshoot private 
 | Crave Vol. 5, Disc 2 | 19 | FLAC |
 | Crave Vol. 5, Disc 3 | 18 | FLAC |
 | Crave Vol. 9, Disc 2 | 19 | FLAC |
-| **Total new tracks** | **78** | FLAC |
+| U2: All That You Can't Leave Behind | 12 | FLAC |
+| Seal II | 11 | FLAC |
+| **Total new tracks** | **101** | FLAC |
 
-Crave Vol. 9 Disc 1 was missing from the case, so only Disc 2 was imported. With the 31 tracks recorded on Day 5, the cumulative documented import count is 109. Original audio and artwork remain on the private server and are not distributed through this repository.
+Crave Vol. 9 Disc 1 and Seal (Disc 1 of the Seal & Seal II collection) were unavailable. Seal II was stored as a separate studio album rather than as a multi-disc compilation. With the 31 tracks recorded on Day 5, the cumulative documented import count is 132 (78 afternoon tracks and 23 evening tracks). Original audio and artwork remain on the private server and are not distributed through this repository.
 
 ## 4. Troubleshooting
 
@@ -101,6 +114,30 @@ Repeatedly pasting the same Bash commands increased the chance of mistakes.
 
 Saved a reusable script at `~/scripts/album-artists.sh`, added argument and file checks, a preview, confirmation and an error message for failed updates. Checked syntax, granted owner execution permission and exercised success and cancellation paths.
 
+### Issue 7: Temporary desktop SSH authentication failure
+
+PowerShell requested the ED25519 passphrase repeatedly and returned `Permission denied (publickey)`.
+
+### Resolution
+
+Reopened PowerShell and successfully connected. The exact cause was not established; an incorrect passphrase or temporary client issue was possible. No key regeneration or server configuration changes were necessary.
+
+### Issue 8: Duplicate artwork filenames
+
+Downloaded U2 artwork had a `(2)` suffix because the filenames already existed locally. The server album directory also contained a typographic apostrophe.
+
+### Resolution
+
+Listed the exact album directory, quoted the SCP source and destination paths and renamed the images to `cover.jpg` and `back.jpg` during transfer. Confirmed both files existed with mode 664 and the Jellyfin group.
+
+### Issue 9: Release metadata discrepancy
+
+Seal II was tagged with the original 1994 release year during extraction, while Jellyfin displayed 1995, consistent with the combined physical edition. Online metadata may have contributed to the difference.
+
+### Resolution
+
+Identified the discrepancy and recommended editing the album year to 1994 to match the separate studio-album organisation. The subsequent edit was not independently confirmed.
+
 ## 5. Verification and Results
 
 | Verification | Result |
@@ -109,8 +146,17 @@ Saved a reusable script at `~/scripts/album-artists.sh`, added argument and file
 | Local Jellyfin HTTP endpoint | 200 OK |
 | Tailscale Jellyfin HTTP endpoint | 503 before / 200 after |
 | Desktop and HP Jellyfin access | Confirmed |
-| Audio CDs imported | 4 |
-| New FLAC tracks | 78 |
+| Audio CDs imported | 6 |
+| New FLAC tracks | 101 |
+| Cumulative documented tracks | 132 |
+| HP laptop SSH from another network | Successful key-authenticated login |
+| Desktop SSH after reopening PowerShell | Successful |
+| U2 metadata and Jellyfin display | First-track tags verified; completion reported |
+| U2 full FLAC integrity output | Not captured |
+| Seal II FLAC integrity | All 11 tracks returned ok before album artist update |
+| Seal II album artist update | Command completed without errors |
+| Seal II Jellyfin display | 11 tracks, scanned artwork and Pop genre visible |
+| Evening artwork permissions | Mode 664, group jellyfin for both albums |
 | Crave Vol. 5 integrity checks | All three discs passed |
 | Crave Vol. 9 Disc 2 integrity check | Completion reported |
 | Artwork transfer and local copy | Verified |
@@ -121,6 +167,23 @@ Saved a reusable script at `~/scripts/album-artists.sh`, added argument and file
 | Final post-script FLAC integrity check | Completion acknowledged; full output not captured |
 
 The integrity command checks FLAC stream integrity, not bit-perfect agreement with the original disc. The script has not been tested against every possible filesystem or metadata failure.
+
+### Evening server health snapshot
+
+| Metric | Reading |
+|---|---:|
+| System load (login summary) | 0.0 |
+| Memory usage | 8% |
+| Swap usage | 0% |
+| Root filesystem usage | 2.4% of 467.35 GiB |
+| Login summary temperature | 54°C |
+| CPU package (live sensors) | 32°C |
+| CPU core 0 | 32°C |
+| CPU core 1 | 32°C |
+| PCH chipset | 34.5°C |
+| ACPI thermal zone | 29.8°C |
+
+These were point-in-time measurements during a light workload, not a sustained thermal stress test. The source of the difference between the login summary and live CPU temperature was not established.
 
 ### Screenshots and Verification
 
@@ -142,6 +205,18 @@ Selected Artist / Title to preserve the individual performers and titles.
 
 Terminal excerpt showing successful checks from Disc 1. Screenshots are cropped and converted to monochrome for privacy and compactness; raw keys, addresses, account information and cover artwork are excluded.
 
+#### Live CPU temperature verification (evening)
+
+![Live CPU package and core temperature readings of 32 degrees Celsius](images/day-006-evening-thermal.png)
+
+The `sensors` output was captured during the HP laptop's off-network SSH session. Identifying information has been excluded from the crop.
+
+#### Successful MusicBrainz lookup (evening)
+
+![Selected MusicBrainz metadata for the U2 album](images/day-006-evening-musicbrainz.png)
+
+Selected a matching release entry before completing the missing genre manually. This screenshot shows terminal metadata, not the scanned album artwork.
+
 ### Reusable automation utility
 
 [album-artists.sh](../scripts/album-artists.sh) and [usage guide](../scripts/README.md)
@@ -154,6 +229,7 @@ The script reads artist credits, previews the proposed tags and requests explici
 |---|---|
 | `Get-ChildItem`, `Get-Content` | Locate files and read a public key in PowerShell |
 | `who` | Inspect active login sessions |
+| `sensors` | Inspect live hardware temperatures |
 | `curl.exe -i` | Inspect HTTP response headers |
 | `cd ..`, `pwd`, `ls -lh` | Navigate and inspect files |
 | `eject /dev/sr0` | Eject the optical disc |
@@ -181,17 +257,24 @@ The script reads artist credits, previews the proposed tags and requests explici
 - Use pipelines, arrays and loops to reduce repetitive administration.
 - Test cancellation and invalid inputs before trusting a script with real data.
 - Allow background indexing to finish before repeating a refresh.
+- Confirm remote administration from a separate network, not only from clients on the same LAN.
+- Compare live sensor readings with the login summary rather than assuming both report the same sensor.
+- Check local embedded tags against online album metadata and distinguish original release years from reissue dates.
+- Use the single-artist tagging workflow for studio albums; reserve the Bash utility for compilations.
 
 This session involved AI-assisted guidance. I executed the commands on physical hardware, inspected the results, tested the proposed fixes and practised repeating the workflow from both computers.
 
 ## 8. Outcome
 
-Resolved the remaining HP laptop SSH issue and restored private Jellyfin access from both Windows clients. Imported 78 additional tracks across four discs, verified artwork transfers and developed a reusable Bash tagging utility. The cumulative documented library contains 109 tracks. The media server and automation remain in active development.
+Resolved the remaining HP laptop SSH issue and restored private Jellyfin access from both Windows clients. Imported 101 additional tracks across six discs, verified artwork transfers and developed a reusable Bash tagging utility. Confirmed off-network HP laptop SSH access, reviewed live hardware temperatures and practised the single-artist extraction workflow. The cumulative documented library contains 132 tracks. The media server and automation remain in active development.
 
 ## 9. Next Steps
 
 - [x] Authorise the HP laptop SSH key.
 - [x] Verify simultaneous SSH connections.
+- [x] Verify HP laptop SSH from a separate network.
+- [x] Review live hardware temperature readings.
+- [ ] Confirm Seal II display year if desired and recheck integrity after metadata changes.
 - [x] Resolve private Jellyfin access failure.
 - [x] Expand the music library and artwork.
 - [x] Develop and test the reusable Bash tagging utility.
