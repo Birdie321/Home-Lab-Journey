@@ -20,7 +20,7 @@ The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet con
 - Computer networking
 - Virtualisation
 - Server administration
-- Python automation
+- Bash and Python automation
 - Cybersecurity
 - Cloud computing
 - Infrastructure troubleshooting
@@ -109,6 +109,11 @@ The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet con
 | Session | Documentation | Status |
 |---|---|---|
 | Day 5 | [Jellyfin Deployment and Secure Remote Access](04-Media-Server-Deployment/Day-005-Jellyfin-Deployment-and-Secure-Remote-Access.md) | Completed |
+| Day 6 | [Multi-Device Administration and Bash Automation](04-Media-Server-Deployment/Day-006-Multi-Device-Administration-and-Bash-Automation.md) | Completed |
+
+### Automation
+
+- [Compilation album artist utility](scripts/album-artists.sh) ([usage and tests](scripts/README.md))
 
 ## Milestones Achieved
 
@@ -128,6 +133,10 @@ The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet con
 | FLAC audio import and metadata troubleshooting | 28 November 2026 |
 | Custom album artwork in Jellyfin | 28 November 2026 |
 | Desktop SSH administration over Tailscale | 28 November 2026 |
+| HP laptop SSH authorisation and concurrent sessions | 29 November 2026 |
+| Jellyfin private access troubleshooting | 29 November 2026 |
+| Four additional CDs imported (78 tracks) | 29 November 2026 |
+| Reusable Bash metadata automation | 29 November 2026 |
 
 ## Technical Skills Developed
 
@@ -149,11 +158,15 @@ The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet con
 | Service Management | systemd and journalctl |
 | System Monitoring | Memory, storage and service health checks |
 | Technical Troubleshooting | Kernel logs and configuration conflict diagnosis |
+| Secure File Transfer | SCP and remote filename changes |
+| Application Troubleshooting | HTTP status comparison and CIDR-based LAN classification |
+| Bash Automation | Arrays, pipelines, confirmation and error handling |
+| Media Integrity | FLAC testing and embedded tag management |
 | Version Control | GitHub documentation and commit history |
 
 ## Current Milestone
 
-Successfully deployed a self-hosted family media server with verified local and private remote streaming, standard user access and headless operation. Two albums containing 31 FLAC tracks have been imported and display custom cover artwork. Desktop SSH over Tailscale is verified; HP laptop public-key authorisation is pending.
+Successfully deployed a self-hosted family media server with verified local and private remote streaming, standard user access and headless operation. The cumulative documented music library contains 109 FLAC tracks, including 78 imported on Day 6. Desktop and HP laptop SSH access over Tailscale are verified, including concurrent sessions. Jellyfin access was restored through device-specific LAN classification, and a reusable Bash metadata utility has been developed and tested.
 
 ### Upcoming Tasks
 
@@ -162,8 +175,9 @@ Successfully deployed a self-hosted family media server with verified local and 
 - [x] Install and configure Jellyfin.
 - [x] Configure media storage and libraries.
 - [x] Implement secure remote access using Tailscale.
-- [ ] Complete HP laptop SSH authentication.
-- [ ] Expand the music library and add artwork.
+- [x] Complete HP laptop SSH authentication.
+- [x] Expand the music library and add artwork.
+- [x] Develop reusable Bash metadata automation.
 - [ ] Verify service persistence and access policies.
 - [ ] Configure HTTPS.
 - [ ] Establish backup procedures.
