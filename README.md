@@ -121,7 +121,8 @@ The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet con
 
 ### Automation
 
-- [Compilation album artist utility](04-Media-Server-Deployment/scripts/album-artists.sh) ([usage and tests](04-Media-Server-Deployment/scripts/README.md))
+- [Media server scripts](04-Media-Server-Deployment/scripts/README.md)
+  - [Compilation album artist utility](04-Media-Server-Deployment/scripts/album-artists/README.md) ([source code](04-Media-Server-Deployment/scripts/album-artists/album-artists.sh))
 
 ## Milestones Achieved
 
