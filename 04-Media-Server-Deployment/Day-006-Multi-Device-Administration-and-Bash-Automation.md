@@ -21,7 +21,8 @@ Extend secure administration to a second Windows computer, troubleshoot private 
 | Clients | Windows desktop and HP laptop |
 | Remote administration | OpenSSH with independent ED25519 keys |
 | Media service | Jellyfin 12.4.0 (reported by HTTP endpoint) |
-| Optical drive | External USB CD drive |
+| Optical drive | ORIGBELIE BT524 |
+| Optical drive interface | USB-A (USB 3.0) |
 | Utilities | abcde, cdparanoia, flac, metaflac, nano, SCP, Bash |
 
 ## 3. Tasks Performed
