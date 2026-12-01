@@ -237,6 +237,8 @@ Confirmed successful extraction of all five discs to the primary HDD. Full FLAC 
 
 ## 9. Next Steps
 
+*Progress updated through 1 December 2026; unchecked items remain pending.*
+
 - [ ] Verify the first scheduled backup.
 - [ ] Test mount persistence and recovery from backup.
 - [ ] Restore missing album artwork and verify compilation metadata display.

@@ -367,6 +367,8 @@ The server provides a foundation for deploying the family media server software.
 
 ## 9. Next Steps
 
+*Progress updated through 1 December 2026; unchecked items remain pending.*
+
 - [x] Connect and configure Ethernet.
 - [x] Identify the server's IP address.
 - [x] Install system and security updates.
@@ -374,8 +376,8 @@ The server provides a foundation for deploying the family media server software.
 - [x] Configure SSH key authentication.
 - [x] Configure headless server operation.
 - [x] Configure DHCP reservation.
-- [ ] Review available firmware updates.
-- [ ] Install and configure Jellyfin.
-- [ ] Configure media libraries.
-- [ ] Configure remote access using Tailscale.
-- [ ] Establish backup procedures.
+- [x] Review available firmware updates.
+- [x] Install and configure Jellyfin.
+- [x] Configure media libraries.
+- [x] Configure remote access using Tailscale.
+- [x] Establish backup procedures.

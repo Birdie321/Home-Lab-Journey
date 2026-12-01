@@ -349,13 +349,14 @@ Also completed the first Linux administration exercises: inspected system resour
 
 ## 9. Next Steps
 
-*Planned at the end of this session.*
+*Progress updated through 1 December 2026; unchecked items remain pending.*
 
-- [ ] Inspect Linux network interfaces and learn IP addressing.
-- [ ] Confirm OpenSSH is running.
-- [ ] Configure VirtualBox NAT port forwarding for SSH.
-- [ ] Connect to Ubuntu Server from Windows PowerShell.
-- [ ] Continue practising Linux administration and begin Python monitoring automation.
-- [ ] Test configurations in VirtualBox before installing Ubuntu Server fresh on the Acer laptop.
+- [x] Inspect Linux network interfaces and learn IP addressing.
+- [x] Confirm OpenSSH is running on the physical server (Day 4).
+- [ ] Configure VirtualBox NAT port forwarding for SSH (optional VM exercise; physical SSH works).
+- [x] Connect to the physical Ubuntu Server from Windows PowerShell (Day 4).
+- [x] Continue practising Linux administration.
+- [ ] Begin Python monitoring automation.
+- [x] Practise Linux administration in VirtualBox before installing Ubuntu Server fresh on the Acer laptop.
 
 **Documentation workflow:** Record verified results throughout the session and update GitHub at the end.

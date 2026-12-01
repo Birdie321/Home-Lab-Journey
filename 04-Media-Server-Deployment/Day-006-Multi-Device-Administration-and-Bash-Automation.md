@@ -270,6 +270,8 @@ Resolved the remaining HP laptop SSH issue and restored private Jellyfin access 
 
 ## 9. Next Steps
 
+*Progress updated through 1 December 2026; unchecked items remain pending.*
+
 - [x] Authorise the HP laptop SSH key.
 - [x] Verify simultaneous SSH connections.
 - [x] Verify HP laptop SSH from a separate network.
@@ -279,7 +281,8 @@ Resolved the remaining HP laptop SSH issue and restored private Jellyfin access 
 - [x] Expand the music library and artwork.
 - [x] Develop and test the reusable Bash tagging utility.
 - [ ] Test missing directory, missing individual artist tags and partial-write failures on disposable copies.
-- [ ] Establish backup and recovery procedures.
+- [x] Establish backup procedures.
+- [ ] Perform a backup recovery test.
 - [ ] Verify service persistence and restart recovery.
 - [ ] Review tailnet and firewall access policies.
 - [ ] Configure HTTPS when appropriate.

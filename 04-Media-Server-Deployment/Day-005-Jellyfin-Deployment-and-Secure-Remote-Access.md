@@ -245,17 +245,19 @@ Successfully deployed a functioning family media server using repurposed hardwar
 
 ## 9. Next Steps
 
+*Progress updated through 1 December 2026; unchecked items remain pending.*
+
 - [x] Complete firmware maintenance.
 - [x] Deploy Jellyfin.
 - [x] Configure media libraries.
 - [x] Verify local media playback.
 - [x] Test standard user accounts.
 - [x] Verify private remote streaming.
-- [ ] Authorise the HP laptop public key using existing administrative access and verify SSH.
-- [ ] Import additional CDs and add album covers.
+- [x] Authorise the HP laptop public key using existing administrative access and verify SSH.
+- [x] Import additional CDs and add album covers.
 - [ ] Verify service persistence and restart recovery.
 - [ ] Review access policies.
 - [ ] Configure HTTPS.
-- [ ] Establish backups.
+- [x] Establish backups.
 - [x] Add privacy-reviewed setup photographs.
 - [ ] Develop Python maintenance automation.

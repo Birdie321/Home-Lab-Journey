@@ -166,13 +166,13 @@ The physical server now boots independently without installation media and provi
 
 ## 9. Next Steps
 
-*Planned at the end of this session.*
+*Progress updated through 1 December 2026; unchecked items remain pending.*
 
-- [ ] Connect and configure Ethernet.
-- [ ] Identify the server's IP address.
-- [ ] Install system and security updates.
-- [ ] Establish remote SSH access.
-- [ ] Configure SSH key authentication.
-- [ ] Configure headless server operation.
-- [ ] Deploy media server software.
-- [ ] Configure remote access using Tailscale.
+- [x] Connect and configure Ethernet.
+- [x] Identify the server's IP address.
+- [x] Install system and security updates.
+- [x] Establish remote SSH access.
+- [x] Configure SSH key authentication.
+- [x] Configure headless server operation.
+- [x] Deploy media server software.
+- [x] Configure remote access using Tailscale.

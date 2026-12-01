@@ -162,11 +162,11 @@ Created the `Fresh-Ubuntu-Installation` snapshot as a recovery point. The instal
 
 ## 9. Next Steps
 
-*Planned at the end of this session.*
+*Progress updated through 1 December 2026; unchecked items remain pending.*
 
-- [ ] Start Ubuntu Server.
-- [ ] Refresh package information using `sudo apt update`.
-- [ ] Install available system and security updates.
-- [ ] Verify server stability.
-- [ ] Test network connectivity.
-- [ ] Begin learning Linux file management and administrative commands.
+- [x] Start Ubuntu Server.
+- [x] Refresh package information using `sudo apt update`.
+- [x] Install available system and security updates.
+- [x] Verify server stability.
+- [x] Test network connectivity.
+- [x] Begin learning Linux file management and administrative commands.
