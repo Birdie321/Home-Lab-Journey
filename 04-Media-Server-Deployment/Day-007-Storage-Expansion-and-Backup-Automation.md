@@ -29,7 +29,7 @@ Expand the Acer media server with dedicated external storage, establish automate
 
 ### Physical Setup
 
-On 30 November and 1 December, I reorganised the two-shelf setup, planned separate storage and networking areas, installed cable management accessories and purchased a second 2 TB HDD for backups. The upper shelf houses the Acer laptop and networking equipment; the lower shelf is reserved for storage and CD extraction. Additional replacement and extension cables were pending.
+Hardware preparation across 30 November and 1 December included reorganising the two-shelf setup, allocating separate storage and networking areas, installing cable management accessories and purchasing a second 2 TB HDD for backups. The upper shelf houses the Acer laptop and networking equipment; the lower shelf is reserved for storage and CD extraction. Additional replacement and extension cables were pending.
 
 ![Shelf layout during hardware preparation](images/day-007-shelf.jpg)
 
@@ -37,9 +37,9 @@ On 30 November and 1 December, I reorganised the two-shelf setup, planned separa
 
 ### Storage configuration
 
-I inspected devices using `lsblk`, `lsusb -t` and `/dev/disk/by-path/`, then matched the physical drive serial numbers before formatting. Both HDDs negotiated USB 3.0 (5 Gbps).
+Inspected devices using `lsblk`, `lsusb -t` and `/dev/disk/by-path/`, then matched the physical drive serial numbers before formatting. Both HDDs negotiated USB 3.0 (5 Gbps).
 
-After confirming both external drives were empty, I formatted their existing NTFS partitions as ext4, assigning PRIMARY and BACKUP labels. The internal SSD was left unchanged.
+Confirmed both external drives were empty before formatting their existing NTFS partitions as ext4 and assigning PRIMARY and BACKUP labels. The internal SSD was left unchanged.
 
 ```bash
 # Example only: replace placeholders after verifying the intended empty drives.
@@ -49,7 +49,7 @@ sudo mkdir -p /mnt/primary /mnt/backup
 sudo cp /etc/fstab /etc/fstab.bak
 ```
 
-I added UUID-based entries to `/etc/fstab` (actual UUIDs omitted here):
+Added UUID-based entries to `/etc/fstab` (actual UUIDs omitted here):
 
 ```text
 UUID=<primary-uuid> /mnt/primary ext4 defaults,nofail 0 2
@@ -86,7 +86,7 @@ The directories were empty when permissions were applied. Setgid supports inheri
 
 ### Media migration
 
-I copied the existing collection without deleting the original:
+Copied the existing collection without deleting the original:
 
 ```bash
 sudo rsync -avh --progress /srv/media/music/ /mnt/primary/media/music/
@@ -95,11 +95,11 @@ sudo rsync -avh --progress /mnt/primary/media/ /mnt/backup/media/
 sudo rsync -avnc --itemize-changes /mnt/primary/media/ /mnt/backup/media/
 ```
 
-I updated Jellyfin music and family library paths to the primary HDD and verified music playback. Some artwork previously uploaded through Jellyfin was missing after the migration; restoring local cover.jpg files is deferred. I renamed the original music directory to /srv/media/music-old and confirmed playback again. The original copy has not been deleted.
+Updated Jellyfin music and family library paths to the primary HDD and verified music playback. Some artwork previously uploaded through Jellyfin was missing after the migration; restoring local cover.jpg files is deferred. Renamed the original music directory to /srv/media/music-old and confirmed playback again. The original copy has not been deleted.
 
 ### Backup automation
 
-I wrote a Bash script with strict error handling and mount checks, tested its syntax and executed a manual backup. The script copies new and modified files without deleting destination-only files.
+Developed a Bash script with strict error handling and mount checks, validated its syntax and executed a manual backup. The script copies new and modified files without deleting destination-only files.
 
 ```bash
 #!/bin/bash
@@ -115,7 +115,7 @@ rsync -avh -- "$SOURCE" "$DEST"
 echo "Backup completed: $(date)"
 ```
 
-I installed a root-owned copy, configured Sydney time and scheduled the job through root's crontab.
+Installed a root-owned copy, configured Sydney time and scheduled the job through root's crontab.
 
 ```bash
 sudo timedatectl set-timezone Australia/Sydney
@@ -131,7 +131,7 @@ The cron service was checked, and a manual invocation of the logged command reco
 
 ### CD extraction configuration
 
-I created ~/.abcde.conf:
+Created a user-specific configuration in `~/.abcde.conf`:
 
 ```bash
 OUTPUTDIR="/mnt/primary/media/music"
@@ -164,11 +164,11 @@ mountpoint -q /mnt/primary && abcde -d /dev/sr0
 
 The optical drive repeatedly disconnected during disc detection and extraction. Kernel logs showed USB disconnects, reconnects and device resets. abcde reported no audio tracks, despite successful manual queries with cdparanoia and cd-discid.
 
-I compared reader settings, inspected the abcde query logic, used Bash tracing to locate the metadata prompt, and manually populated the CDDB template for Chris Brown's Exclusive. Extraction subsequently failed with SCSI transport errors and “No such device”.
+Compared reader settings, inspected the abcde query logic, used Bash tracing to locate the metadata prompt, and manually populated the CDDB template for Chris Brown's Exclusive. Extraction subsequently failed with SCSI transport errors and “No such device”.
 
 ### Resolution
 
-Moving USB ports alone did not resolve the issue. I connected the original auxiliary USB power cable alongside the data cable to the powered hub. The interrupted extraction resumed using cached metadata and completed. The previously failing Bon Jovi disc also completed, supporting the insufficient-power diagnosis.
+Moving USB ports alone did not resolve the issue. Connected the original auxiliary USB power cable alongside the data cable to the powered hub. The interrupted extraction resumed using cached metadata and completed. The previously failing Bon Jovi disc also completed, supporting the insufficient-power diagnosis.
 
 ![Optical extraction resumed successfully](images/day-007-optical.jpg)
 
@@ -178,7 +178,7 @@ Some manually uploaded artwork did not follow the media files to the new locatio
 
 ### Resolution
 
-I identified local cover.jpg files as the preferred approach. Restoration of the missing artwork is deferred.
+Identified local `cover.jpg` files as the preferred approach. Restoration of the missing artwork is deferred.
 
 ### Issue 3: Incorrect compilation album artist display
 
@@ -186,7 +186,7 @@ The Wild compilation initially displayed Alex K as the album artist.
 
 ### Resolution
 
-I reused the Day 6 [album artist utility](scripts/album-artists/README.md) for both discs, preserving individual ARTIST tags while applying the custom multi-credit ALBUMARTIST display preference.
+Reused the Day 6 [album artist utility](scripts/album-artists/README.md) for both discs, preserving individual ARTIST tags while applying the custom multi-credit ALBUMARTIST display preference.
 
 ![Compilation artist tag preview](images/day-007-artists.jpg)
 
@@ -202,7 +202,7 @@ I reused the Day 6 [album artist utility](scripts/album-artists/README.md) for b
 
 ![Migration transfer summary](images/day-007-migration.jpg)
 
-I confirmed all five discs were extracted to the primary HDD. Full FLAC integrity output was captured for Chris Brown and Bon Jovi; Elephunk verification was confirmed, and the Wild discs were processed through the compilation metadata utility. The final scheduled backup and refreshed Jellyfin display remain to be checked.
+Confirmed successful extraction of all five discs to the primary HDD. Full FLAC integrity output was captured for Chris Brown and Bon Jovi; Elephunk verification was confirmed, and the Wild discs were processed through the compilation metadata utility. The final scheduled backup and refreshed Jellyfin display remain to be checked.
 
 ## 6. Commands Learned
 
