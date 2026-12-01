@@ -49,11 +49,25 @@ The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet con
 | CPU Cores | 2 |
 | CPU Threads | 4 |
 | RAM | 8 GB |
-| Storage | Samsung 512 GB SSD, 2 TB WD Elements SE primary HDD, 2 TB WD Elements SE backup HDD |
+| Internal Storage | Samsung 512 GB SSD |
 | Operating System | Ubuntu Server 24.04.5 LTS |
 | Hostname | media-server |
 | Firmware | UEFI |
 | Secure Boot | Enabled |
+
+### Storage and USB Infrastructure
+
+| Component | Specification |
+|---|---|
+| Primary HDD | WD Elements SE 2 TB |
+| Backup HDD | WD Elements SE 2 TB |
+| External HDD filesystem | ext4 |
+| USB Hub | TP-Link UH720 (externally powered) |
+| USB Data Ports | 7 × USB 3.0 |
+| USB Charging Ports | 2 |
+| Primary HDD Connection | Direct USB 3.0 |
+| Backup HDD Connection | Powered USB hub |
+| Backup Method | rsync |
 
 ### Optical Drive
 
