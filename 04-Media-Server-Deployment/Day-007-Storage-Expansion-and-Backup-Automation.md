@@ -101,6 +101,8 @@ Updated Jellyfin music and family library paths to the primary HDD and verified 
 
 Developed a Bash script with strict error handling and mount checks, validated its syntax and executed a manual backup. The script copies new and modified files without deleting destination-only files.
 
+[Media backup utility source and revision guide](scripts/media-backup/README.md).
+
 ```bash
 #!/bin/bash
 set -euo pipefail

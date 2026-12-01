@@ -7,9 +7,9 @@
 
 ## 1. Objective
 
-The objective of this project was to create my first virtual Linux server using Oracle VirtualBox.
+Create an initial virtual Linux server using Oracle VirtualBox.
 
-This project is part of my long-term goal of transitioning from a virtual home lab to dedicated physical infrastructure while developing practical skills in networking, Linux administration, virtualisation and cloud computing.
+The project supports the long-term goal of transitioning from a virtual home lab to dedicated physical infrastructure while developing practical skills in networking, Linux administration, virtualisation and cloud computing.
 
 ## 2. Environment
 
@@ -66,7 +66,7 @@ During the initial boot, Ubuntu appeared to stop progressing at:
 
 ### Resolution
 
-I attempted to pause and resume the virtual machine.
+Attempted to pause and resume the virtual machine.
 
 The installer eventually progressed to the language selection screen.
 
@@ -78,9 +78,9 @@ During the installation's security update stage, Ubuntu displayed warnings simil
 
 ### Resolution
 
-I changed the virtual CPU allocation from two processors to one.
+Changed the virtual CPU allocation from two processors to one.
 
-After restarting, Ubuntu successfully booted from the virtual hard disk and allowed me to log in.
+After restarting, Ubuntu successfully booted from the virtual hard disk and permitted successful authentication.
 
 This suggests a possible virtual CPU scheduling or compatibility issue, although the precise cause has not been confirmed.
 
@@ -90,7 +90,7 @@ After restarting the virtual machine, the Ubuntu installer appeared again.
 
 ### Resolution
 
-I learned that the virtual machine was still booting from its installation ISO.
+Identified that the virtual machine was still booting from its installation ISO.
 
 After the ISO was disconnected, the virtual machine successfully started from its installed operating system.
 
@@ -146,13 +146,13 @@ The checks below record the status at the end of **Day 1 (22 November 2026)**. I
 
 ### Reflection
 
-Today I created and successfully accessed my first virtual Linux server.
+Created and successfully accessed the initial virtual Linux server.
 
-I learned how virtual machines use physical computer resources and how to configure an operating system, virtual storage and networking.
+Developed an understanding of virtual machine resource allocation, operating system configuration, virtual storage and networking.
 
-The installation encountered several problems, especially CPU soft lockups. Troubleshooting these problems helped me understand the importance of checking logs, changing one configuration at a time and documenting the results.
+The installation encountered several problems, especially CPU soft lockups. Troubleshooting these problems reinforced the importance of checking logs, changing one configuration at a time and documenting the results.
 
-This was my first practical milestone towards building a physical home lab.
+This established the first practical milestone towards a physical home lab.
 
 ## 8. Outcome
 

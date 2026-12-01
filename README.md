@@ -138,6 +138,7 @@ The Acer laptop operates with its lid closed, using wired Gigabit Ethernet, two 
 
 - [Media server scripts](04-Media-Server-Deployment/scripts/README.md)
   - [Compilation album artist utility](04-Media-Server-Deployment/scripts/album-artists/README.md) ([source code](04-Media-Server-Deployment/scripts/album-artists/album-artists.sh))
+  - [Media backup utility](04-Media-Server-Deployment/scripts/media-backup/README.md) ([source code](04-Media-Server-Deployment/scripts/media-backup/media-backup.sh))
 
 ## Milestones Achieved
 
@@ -198,7 +199,7 @@ The Acer laptop operates with its lid closed, using wired Gigabit Ethernet, two 
 
 As of 1 December 2026, dedicated primary and backup HDDs are mounted, the media migration is checksum-verified, and daily backups are configured and manually tested. Five more CDs (83 tracks) were imported, bringing the documented collection to 215 tracks. The first scheduled backup and restore test remain pending.
 
-Successfully deployed a self-hosted family media server with verified local and private remote streaming, standard user access and headless operation. The cumulative documented music library contains 132 FLAC tracks, including 101 imported across six CDs on Day 6. Desktop and HP laptop SSH access over Tailscale are verified, including concurrent sessions and an HP laptop connection from a separate network. Jellyfin access was restored through device-specific LAN classification, and a reusable Bash metadata utility has been developed and tested.
+Successfully deployed a self-hosted family media server with verified local and private remote streaming, standard user access and headless operation. By the end of Day 6, the documented music library contained 132 FLAC tracks, including 101 imported across six CDs during that session. Desktop and HP laptop SSH access over Tailscale are verified, including concurrent sessions and an HP laptop connection from a separate network. Jellyfin access was restored through device-specific LAN classification, and a reusable Bash metadata utility has been developed and tested.
 
 ### Upcoming Tasks
 

@@ -7,9 +7,9 @@
 
 ## 1. Objective
 
-The objective of this session was to learn Linux server maintenance, troubleshoot software repository errors, and successfully update my Ubuntu Server virtual machine.
+Develop skills in Linux server maintenance, troubleshoot software repository errors and successfully update the Ubuntu Server virtual machine.
 
-This forms part of my long-term goal of building a physical, self-hosted family media server while developing practical skills in Linux administration, networking, virtualisation, and automation.
+This supports the long-term goal of building a physical, self-hosted family media server while developing practical skills in Linux administration, networking, virtualisation, and automation.
 
 ## 2. Environment
 
@@ -27,7 +27,7 @@ This forms part of my long-term goal of building a physical, self-hosted family 
 
 ### Check for Package Updates
 
-I began by checking for available software updates using:
+Checked for available software updates using:
 
 `sudo apt update`
 
@@ -43,7 +43,7 @@ This prevented the package update process from completing successfully.
 
 ### Install Available Upgrades
 
-After resolving the repository error, I upgraded the installed packages.
+Upgraded the installed packages after resolving the repository error.
 
 **Command:**
 
@@ -57,19 +57,19 @@ The command completed and returned to the terminal prompt.
 
 ### Restart Ubuntu Server
 
-Following the upgrade, I restarted the virtual machine using:
+Following the upgrade, restarted the virtual machine using:
 
 `sudo reboot`
 
 Ubuntu restarted successfully.
 
-I logged back into the server using my existing administrator account.
+Logged back into the server using the existing administrator account.
 
 After restarting, the system reported Linux kernel version `7.0.0-44-generic`.
 
 ### Verify Package Updates
 
-I performed one final package update check.
+Performed a final package update check.
 
 **Command:**
 
@@ -190,7 +190,7 @@ Ubuntu APT attempted to retrieve package information from the installation CD-RO
 
 #### Identify the CD-ROM Repository
 
-I searched the Ubuntu APT configuration directory for references to the installation CD-ROM.
+Searched the Ubuntu APT configuration directory for references to the installation CD-ROM.
 
 **Command:**
 
@@ -204,7 +204,7 @@ The command identified the configuration file responsible for the error.
 
 #### Disable the CD-ROM Repository
 
-I moved the problematic repository configuration file to a backup location.
+Moved the problematic repository configuration file to a backup location.
 
 **Command:**
 
@@ -214,7 +214,7 @@ This preserved the original configuration while removing the CD-ROM repository f
 
 #### Verify the Fix
 
-I ran the package update command again.
+Repeated the package update command.
 
 `sudo apt update`
 
@@ -323,21 +323,21 @@ Resource figures were measured during the session and can change over time.
 
 ## 7. Challenges and Lessons Learned
 
-During this session, I encountered my first Linux package repository error.
+Encountered an initial Linux package repository error during this session.
 
-I learned how to investigate the error message, identify the relevant configuration file, and resolve the problem without reinstalling Ubuntu.
+Developed skills in investigating error messages, identifying configuration files and resolving problems without reinstalling Ubuntu.
 
-I also gained experience using the Linux terminal and learned how command syntax and spaces affect command execution.
+Gained experience using the Linux terminal and identifying how command syntax and spacing affect execution.
 
 - Repository configuration errors can prevent software updates.
 - Linux commands require accurate syntax.
 - Configuration files can be backed up before making changes.
 - System upgrades should be followed by verification.
 - Terminal output helps identify and troubleshoot problems.
-- I learned to inspect a Linux server with `hostnamectl`, `free -h`, `top`, `df -h`, `lsblk` and `vgs`.
+- Practised inspecting a Linux server with `hostnamectl`, `free -h`, `top`, `df -h`, `lsblk` and `vgs`.
 - The 40 GB virtual disk and 19 GB root logical volume have different sizes because LVM manages allocation.
-- I practised organising directories, backing up files and using `>` versus `>>`.
-- I learned how permissions such as `0664` and `0600` control file access.
+- Practised organising directories, backing up files and using `>` versus `>>`.
+- Learned how permissions such as `0664` and `0600` control file access.
 
 ## 8. Outcome
 
