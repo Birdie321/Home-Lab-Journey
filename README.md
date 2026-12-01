@@ -49,7 +49,7 @@ The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet con
 | CPU Cores | 2 |
 | CPU Threads | 4 |
 | RAM | 8 GB |
-| Storage | Samsung 512 GB SSD |
+| Storage | Samsung 512 GB SSD, 2 TB WD Elements SE primary HDD, 2 TB WD Elements SE backup HDD |
 | Operating System | Ubuntu Server 24.04.5 LTS |
 | Hostname | media-server |
 | Firmware | UEFI |
@@ -118,6 +118,7 @@ The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet con
 |---|---|---|
 | Day 5 | [Jellyfin Deployment and Secure Remote Access](04-Media-Server-Deployment/Day-005-Jellyfin-Deployment-and-Secure-Remote-Access.md) | Completed |
 | Day 6 | [Multi-Device Administration and Bash Automation](04-Media-Server-Deployment/Day-006-Multi-Device-Administration-and-Bash-Automation.md) | Completed |
+| Day 7 | [Storage Expansion and Backup Automation](04-Media-Server-Deployment/Day-007-Storage-Expansion-and-Backup-Automation.md) | Completed |
 
 ### Automation
 
@@ -148,6 +149,10 @@ The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet con
 | HP laptop SSH verified from a separate network | 29 November 2026 |
 | Live CPU temperature and system health verification | 29 November 2026 |
 | Reusable Bash metadata automation | 29 November 2026 |
+| Dedicated primary and backup storage | 1 December 2026 |
+| Checksum-verified media migration and backup | 1 December 2026 |
+| Daily backup scheduling and manual logging test | 1 December 2026 |
+| Optical drive power troubleshooting and five CD imports (83 tracks) | 1 December 2026 |
 
 ## Technical Skills Developed
 
@@ -177,6 +182,8 @@ The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet con
 
 ## Current Milestone
 
+As of 1 December 2026, dedicated primary and backup HDDs are mounted, the media migration is checksum-verified, and daily backups are configured and manually tested. Five more CDs (83 tracks) were imported, bringing the documented collection to 215 tracks. The first scheduled backup and restore test remain pending.
+
 Successfully deployed a self-hosted family media server with verified local and private remote streaming, standard user access and headless operation. The cumulative documented music library contains 132 FLAC tracks, including 101 imported across six CDs on Day 6. Desktop and HP laptop SSH access over Tailscale are verified, including concurrent sessions and an HP laptop connection from a separate network. Jellyfin access was restored through device-specific LAN classification, and a reusable Bash metadata utility has been developed and tested.
 
 ### Upcoming Tasks
@@ -192,7 +199,8 @@ Successfully deployed a self-hosted family media server with verified local and 
 - [x] Develop reusable Bash metadata automation.
 - [ ] Verify service persistence and access policies.
 - [ ] Configure HTTPS.
-- [ ] Establish backup procedures.
+- [x] Establish backup procedures.
+- [ ] Verify first scheduled backup and perform recovery test.
 - [x] Add setup photographs.
 
 ## Learning Approach

@@ -22,6 +22,8 @@ Expand the Acer media server with dedicated external storage, establish automate
 
 On 30 November and 1 December, I reorganised the two-shelf setup, planned separate storage and networking areas, installed cable management accessories and purchased a second 2 TB HDD for backups. The upper shelf houses the Acer laptop and networking equipment; the lower shelf is reserved for storage and CD extraction. Additional replacement and extension cables were pending.
 
+![Shelf layout during hardware preparation](images/day-007-shelf.jpg)
+
 | Device | Connection |
 |---|---|
 | Primary HDD | Acer USB 3.0 directly |
@@ -97,6 +99,8 @@ sudo rsync -avnc --itemize-changes /mnt/primary/media/ /mnt/backup/media/
 | Primary to backup transfer | 91.62 MB/s reported |
 | Checksum comparison (both copies) | No differences reported |
 
+![Migration transfer summary](images/day-007-migration.jpg)
+
 I updated Jellyfin music and family library paths to the primary HDD and verified music playback. Some artwork previously uploaded through Jellyfin was missing after the migration; restoring local cover.jpg files is deferred. I renamed the original music directory to /srv/media/music-old and confirmed playback again. The original copy has not been deleted.
 
 ## 6. Backup Automation
@@ -157,6 +161,8 @@ I compared reader settings, inspected the abcde query logic, used Bash tracing t
 
 Moving USB ports alone did not resolve the issue. I connected the original auxiliary USB power cable alongside the data cable to the powered hub. The interrupted extraction resumed using cached metadata and completed. The previously failing Bon Jovi disc also completed, supporting the insufficient-power diagnosis.
 
+![Optical extraction resumed successfully](images/day-007-optical.jpg)
+
 ## 9. Media Imports and Metadata
 
 | Album / disc | Tracks |
@@ -171,6 +177,8 @@ Moving USB ports alone did not resolve the issue. I connected the original auxil
 I confirmed all five discs were extracted to the primary HDD. Full FLAC integrity output was captured for Chris Brown and Bon Jovi; Elephunk verification was confirmed, and the Wild discs were processed through the compilation metadata utility. The final scheduled backup and refreshed Jellyfin display remain to be checked.
 
 The Wild compilation initially displayed Alex K as the album artist. I reused the Day 6 [album artist utility](scripts/album-artists/README.md) for both discs, preserving individual ARTIST tags while applying the custom multi-credit ALBUMARTIST display preference.
+
+![Compilation artist tag preview](images/day-007-artists.jpg)
 
 ## 10. Results and Next Steps
 
