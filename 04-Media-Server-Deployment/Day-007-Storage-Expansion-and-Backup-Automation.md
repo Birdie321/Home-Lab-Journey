@@ -9,7 +9,7 @@
 
 Expand the Acer media server with dedicated external storage, establish automated backups, migrate the existing music library and troubleshoot the optical drive.
 
-## 2. Hardware Expansion
+## 2. Environment
 
 | Component | Specification / role |
 |---|---|
@@ -20,10 +20,6 @@ Expand the Acer media server with dedicated external storage, establish automate
 | Optical drive | ORIGBELIE BT524 |
 | Network | TP-Link TL-SG105 switch and UE300C Ethernet adapter |
 
-On 30 November and 1 December, I reorganised the two-shelf setup, planned separate storage and networking areas, installed cable management accessories and purchased a second 2 TB HDD for backups. The upper shelf houses the Acer laptop and networking equipment; the lower shelf is reserved for storage and CD extraction. Additional replacement and extension cables were pending.
-
-![Shelf layout during hardware preparation](images/day-007-shelf.jpg)
-
 | Device | Connection |
 |---|---|
 | Primary HDD | Acer USB 3.0 directly |
@@ -31,7 +27,15 @@ On 30 November and 1 December, I reorganised the two-shelf setup, planned separa
 | Optical drive | UH720 data port plus auxiliary power |
 | Gigabit Ethernet adapter | Acer USB-C |
 
-## 3. Storage Configuration
+### Physical Setup
+
+On 30 November and 1 December, I reorganised the two-shelf setup, planned separate storage and networking areas, installed cable management accessories and purchased a second 2 TB HDD for backups. The upper shelf houses the Acer laptop and networking equipment; the lower shelf is reserved for storage and CD extraction. Additional replacement and extension cables were pending.
+
+![Shelf layout during hardware preparation](images/day-007-shelf.jpg)
+
+## 3. Tasks Performed
+
+### Storage configuration
 
 I inspected devices using `lsblk`, `lsusb -t` and `/dev/disk/by-path/`, then matched the physical drive serial numbers before formatting. Both HDDs negotiated USB 3.0 (5 Gbps).
 
@@ -60,7 +64,7 @@ df -h /mnt/primary /mnt/backup
 
 Both drives mounted successfully, each reporting 1.8 TiB capacity and approximately 1.7 TiB available. UUIDs avoid dependence on changing device names, while nofail permits booting without the external drives. A reboot test remains pending.
 
-## 4. Directory Structure and Permissions
+### Directory structure and permissions
 
 ```text
 /mnt/primary/media/
@@ -80,7 +84,7 @@ sudo chmod -R 2750 /mnt/primary/media
 
 The directories were empty when permissions were applied. Setgid supports inherited group ownership; Jellyfin receives group read and traversal access.
 
-## 5. Media Migration and Verification
+### Media migration
 
 I copied the existing collection without deleting the original:
 
@@ -91,19 +95,9 @@ sudo rsync -avh --progress /mnt/primary/media/ /mnt/backup/media/
 sudo rsync -avnc --itemize-changes /mnt/primary/media/ /mnt/backup/media/
 ```
 
-| Test | Result |
-|---|---|
-| Files transferred | 144 |
-| Collection size | 3,984,460,209 bytes |
-| SSD to primary transfer | 109.19 MB/s reported |
-| Primary to backup transfer | 91.62 MB/s reported |
-| Checksum comparison (both copies) | No differences reported |
-
-![Migration transfer summary](images/day-007-migration.jpg)
-
 I updated Jellyfin music and family library paths to the primary HDD and verified music playback. Some artwork previously uploaded through Jellyfin was missing after the migration; restoring local cover.jpg files is deferred. I renamed the original music directory to /srv/media/music-old and confirmed playback again. The original copy has not been deleted.
 
-## 6. Backup Automation
+### Backup automation
 
 I wrote a Bash script with strict error handling and mount checks, tested its syntax and executed a manual backup. The script copies new and modified files without deleting destination-only files.
 
@@ -135,7 +129,7 @@ sudo crontab -e
 
 The cron service was checked, and a manual invocation of the logged command recorded a successful backup at 18:59:48 AEDT on 1 December. The first scheduled 03:00 run is due the following morning. This is a local incremental copy, not a versioned or off-site backup. Further work includes a restore test, UUID validation and log rotation.
 
-## 7. CD Extraction Configuration
+### CD extraction configuration
 
 I created ~/.abcde.conf:
 
@@ -153,17 +147,7 @@ The ripping command checks the primary mount before starting:
 mountpoint -q /mnt/primary && abcde -d /dev/sr0
 ```
 
-## 8. Optical Drive Troubleshooting
-
-The optical drive repeatedly disconnected during disc detection and extraction. Kernel logs showed USB disconnects, reconnects and device resets. abcde reported no audio tracks, despite successful manual queries with cdparanoia and cd-discid.
-
-I compared reader settings, inspected the abcde query logic, used Bash tracing to locate the metadata prompt, and manually populated the CDDB template for Chris Brown's Exclusive. Extraction subsequently failed with SCSI transport errors and “No such device”.
-
-Moving USB ports alone did not resolve the issue. I connected the original auxiliary USB power cable alongside the data cable to the powered hub. The interrupted extraction resumed using cached metadata and completed. The previously failing Bon Jovi disc also completed, supporting the insufficient-power diagnosis.
-
-![Optical extraction resumed successfully](images/day-007-optical.jpg)
-
-## 9. Media Imports and Metadata
+### Media imports
 
 | Album / disc | Tracks |
 |---|---:|
@@ -174,13 +158,75 @@ Moving USB ports alone did not resolve the issue. I connected the original auxil
 | Wild Volume 8 (Disc 2, 1999) | 20 |
 | **Total** | **83** |
 
-I confirmed all five discs were extracted to the primary HDD. Full FLAC integrity output was captured for Chris Brown and Bon Jovi; Elephunk verification was confirmed, and the Wild discs were processed through the compilation metadata utility. The final scheduled backup and refreshed Jellyfin display remain to be checked.
+## 4. Troubleshooting
 
-The Wild compilation initially displayed Alex K as the album artist. I reused the Day 6 [album artist utility](scripts/album-artists/README.md) for both discs, preserving individual ARTIST tags while applying the custom multi-credit ALBUMARTIST display preference.
+### Issue 1: Optical drive USB disconnections
+
+The optical drive repeatedly disconnected during disc detection and extraction. Kernel logs showed USB disconnects, reconnects and device resets. abcde reported no audio tracks, despite successful manual queries with cdparanoia and cd-discid.
+
+I compared reader settings, inspected the abcde query logic, used Bash tracing to locate the metadata prompt, and manually populated the CDDB template for Chris Brown's Exclusive. Extraction subsequently failed with SCSI transport errors and “No such device”.
+
+### Resolution
+
+Moving USB ports alone did not resolve the issue. I connected the original auxiliary USB power cable alongside the data cable to the powered hub. The interrupted extraction resumed using cached metadata and completed. The previously failing Bon Jovi disc also completed, supporting the insufficient-power diagnosis.
+
+![Optical extraction resumed successfully](images/day-007-optical.jpg)
+
+### Issue 2: Missing album artwork after migration
+
+Some manually uploaded artwork did not follow the media files to the new location.
+
+### Resolution
+
+I identified local cover.jpg files as the preferred approach. Restoration of the missing artwork is deferred.
+
+### Issue 3: Incorrect compilation album artist display
+
+The Wild compilation initially displayed Alex K as the album artist.
+
+### Resolution
+
+I reused the Day 6 [album artist utility](scripts/album-artists/README.md) for both discs, preserving individual ARTIST tags while applying the custom multi-credit ALBUMARTIST display preference.
 
 ![Compilation artist tag preview](images/day-007-artists.jpg)
 
-## 10. Results and Next Steps
+## 5. Verification and Results
+
+| Test | Result |
+|---|---|
+| Files transferred | 144 |
+| Collection size | 3,984,460,209 bytes |
+| SSD to primary transfer | 109.19 MB/s reported |
+| Primary to backup transfer | 91.62 MB/s reported |
+| Checksum comparison (both copies) | No differences reported |
+
+![Migration transfer summary](images/day-007-migration.jpg)
+
+I confirmed all five discs were extracted to the primary HDD. Full FLAC integrity output was captured for Chris Brown and Bon Jovi; Elephunk verification was confirmed, and the Wild discs were processed through the compilation metadata utility. The final scheduled backup and refreshed Jellyfin display remain to be checked.
+
+## 6. Commands Learned
+
+| Command | Purpose |
+|---|---|
+| `lsblk`, `lsusb -t` | Identify storage devices and USB connection speeds |
+| `mkfs.ext4` | Create an ext4 filesystem on a verified empty partition |
+| `mount -a`, `df -h` | Mount configured filesystems and inspect capacity |
+| `rsync -avnc` | Compare files using checksums without transferring data |
+| `bash -n` | Check shell script syntax |
+| `crontab -e` | Configure scheduled jobs |
+| `tail` | Inspect recent backup log entries |
+| `cdparanoia -Q`, `cd-discid` | Inspect audio CD tracks and disc identification |
+| `flac -t` | Verify FLAC file integrity |
+
+## 7. Challenges and Lessons Learned
+
+- Check physical drive identities before formatting.
+- Retain the original copy until migration and playback checks succeed.
+- Confirm mount availability before writing automated backups.
+- Inspect kernel messages when USB devices disconnect unexpectedly.
+- Keep cover artwork alongside media files for portability.
+
+## 8. Outcome
 
 - Dedicated 2 TB media and 2 TB backup drives configured and mounted.
 - Existing music migrated and checksum-verified on both drives.
@@ -188,6 +234,13 @@ The Wild compilation initially displayed Alex K as the album artist. I reused th
 - Daily backups configured and manually tested with logging.
 - Optical drive power issue resolved during testing.
 - Five discs imported, adding 83 tracks.
-- Pending: verify scheduled backup, test mount persistence and restore, restore missing artwork, verify final compilation metadata display, and clean up the retained SSD copy only after all checks.
+
+## 9. Next Steps
+
+- Verify the first scheduled backup.
+- Test mount persistence and recovery from backup.
+- Restore missing album artwork and verify compilation metadata display.
+- Remove the retained SSD copy only after the remaining checks.
+- Improve backup verification and log rotation.
 
 [Return to project overview](../README.md)
