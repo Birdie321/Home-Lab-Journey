@@ -237,10 +237,10 @@ Confirmed successful extraction of all five discs to the primary HDD. Full FLAC 
 
 ## 9. Next Steps
 
-- Verify the first scheduled backup.
-- Test mount persistence and recovery from backup.
-- Restore missing album artwork and verify compilation metadata display.
-- Remove the retained SSD copy only after the remaining checks.
-- Improve backup verification and log rotation.
+- [ ] Verify the first scheduled backup.
+- [ ] Test mount persistence and recovery from backup.
+- [ ] Restore missing album artwork and verify compilation metadata display.
+- [ ] Remove the retained SSD copy only after the remaining checks.
+- [ ] Improve backup verification and log rotation.
 
 [Return to project overview](../README.md)
