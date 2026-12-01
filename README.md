@@ -10,9 +10,9 @@ The current project focuses on deploying a self-hosted family media server using
 
 ## Current Server Setup
 
-![Physical Acer media server on a laptop stand with Ethernet adapter and external optical drive](04-Media-Server-Deployment/images/server-setup.jpg)
+![Upgraded Acer media server with external HDDs, powered USB hub, Ethernet switch and optical drive](04-Media-Server-Deployment/images/current-server-setup-day-007.jpg)
 
-The Acer laptop operates with its lid closed, using a wired Gigabit Ethernet connection and an ORIGBELIE BT524 external USB optical drive for CD imports.
+The Acer laptop operates with its lid closed, using wired Gigabit Ethernet, two 2 TB external HDDs, a powered USB hub and an ORIGBELIE BT524 external optical drive for CD imports.
 
 ## Learning Objectives
 
