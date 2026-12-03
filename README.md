@@ -10,9 +10,9 @@ The current project focuses on deploying a self-hosted family media server using
 
 ## Current Server Setup
 
-![Upgraded Acer media server with external HDDs, powered USB hub, Ethernet switch and optical drive](04-Media-Server-Deployment/images/current-server-setup-day-007.jpg)
+![Acer media server with labelled external HDDs, powered USB hub, Ethernet switch and optical drive](04-Media-Server-Deployment/images/current-server-setup-day-008.jpg)
 
-The Acer laptop operates with its lid closed, using wired Gigabit Ethernet, two 2 TB external HDDs, a powered USB hub and an ORIGBELIE BT524 external optical drive for CD imports.
+The Acer laptop operates with its lid closed, using wired Gigabit Ethernet, two 2 TB external HDDs, a powered USB hub and an ORIGBELIE BT524 external optical drive for CD imports. The console blanks after 60 seconds of inactivity while the server continues running. Replacement HDD cables and optical drive extensions complete the two-shelf layout.
 
 ## Learning Objectives
 
@@ -68,6 +68,7 @@ The Acer laptop operates with its lid closed, using wired Gigabit Ethernet, two 
 | Primary HDD Connection | Direct USB 3.0 |
 | Backup HDD Connection | Powered USB hub |
 | Backup Method | rsync |
+| HDD cables | Replacement USB data cables |
 
 ### Optical Drive
 
@@ -76,6 +77,7 @@ The Acer laptop operates with its lid closed, using wired Gigabit Ethernet, two 
 | Model | ORIGBELIE BT524 |
 | Interface | USB-A (USB 3.0) |
 | Use | Audio CD reading and extraction |
+| Connections | Data and auxiliary power via USB extensions |
 
 ### Networking Equipment
 
@@ -133,6 +135,7 @@ The Acer laptop operates with its lid closed, using wired Gigabit Ethernet, two 
 | Day 5 | [Jellyfin Deployment and Secure Remote Access](04-Media-Server-Deployment/Day-005-Jellyfin-Deployment-and-Secure-Remote-Access.md) | Completed |
 | Day 6 | [Multi-Device Administration and Bash Automation](04-Media-Server-Deployment/Day-006-Multi-Device-Administration-and-Bash-Automation.md) | Completed |
 | Day 7 | [Storage Expansion and Backup Automation](04-Media-Server-Deployment/Day-007-Storage-Expansion-and-Backup-Automation.md) | Completed |
+| Day 8 | [Storage Reliability and Server Maintenance](04-Media-Server-Deployment/Day-008-Storage-Reliability-and-Server-Maintenance.md) | Completed |
 
 ### Automation
 
@@ -168,6 +171,9 @@ The Acer laptop operates with its lid closed, using wired Gigabit Ethernet, two 
 | Checksum-verified media migration and backup | 1 December 2026 |
 | Daily backup scheduling and manual logging test | 1 December 2026 |
 | Optical drive power troubleshooting and five CD imports (83 tracks) | 1 December 2026 |
+| USB storage disconnect diagnosis and manual backup recovery | 3 December 2026 |
+| Checksum verification of 7.44 GB of media | 3 December 2026 |
+| Automatic console blanking and post-reboot service verification | 3 December 2026 |
 
 ## Technical Skills Developed
 
@@ -197,7 +203,7 @@ The Acer laptop operates with its lid closed, using wired Gigabit Ethernet, two 
 
 ## Current Milestone
 
-As of 1 December 2026, dedicated primary and backup HDDs are mounted, the media migration is checksum-verified, and daily backups are configured and manually tested. Five more CDs (83 tracks) were imported, bringing the documented collection to 215 tracks. The first scheduled backup and restore test remain pending.
+As of 3 December 2026, the physical cable configuration is complete. A scheduled backup failure was traced to a USB disconnect and unmounted backup HDD. Both drives now mount correctly after reboot, and a manual backup and checksum comparison verified 7.44 GB of media. Automatic console blanking, SSH and Jellyfin playback have been verified. Confirmation of the next scheduled backup and a restore test remain pending.
 
 Successfully deployed a self-hosted family media server with verified local and private remote streaming, standard user access and headless operation. By the end of Day 6, the documented music library contained 132 FLAC tracks, including 101 imported across six CDs during that session. Desktop and HP laptop SSH access over Tailscale are verified, including concurrent sessions and an HP laptop connection from a separate network. Jellyfin access was restored through device-specific LAN classification, and a reusable Bash metadata utility has been developed and tested.
 
@@ -215,7 +221,9 @@ Successfully deployed a self-hosted family media server with verified local and 
 - [ ] Verify service persistence and access policies.
 - [ ] Configure HTTPS.
 - [x] Establish backup procedures.
-- [ ] Verify first scheduled backup and perform recovery test.
+- [x] Diagnose scheduled backup failure and verify the manual backup.
+- [x] Verify mount persistence and automatic console blanking.
+- [ ] Verify the next successful scheduled backup and perform a recovery test.
 - [x] Add setup photographs.
 
 ## Learning Approach

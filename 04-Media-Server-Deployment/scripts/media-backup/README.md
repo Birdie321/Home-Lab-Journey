@@ -21,7 +21,7 @@ Linux, Bash, rsync, mounted primary and backup storage, and appropriate permissi
 
 Confirm both intended drives are mounted before running the script. Validate syntax with `bash -n media-backup.sh`. The root-owned installed copy uses the paths documented in Day 7.
 
-Check the scheduled job and backup log following the first overnight run.
+Check the backup log after each scheduled run. See [Day 8](../../Day-008-Storage-Reliability-and-Server-Maintenance.md) for the investigation and recovery of a missing-mount failure.
 
 ## Test Results
 
@@ -32,9 +32,11 @@ Check the scheduled job and backup log following the first overnight run.
 | Manual incremental backup | Passed |
 | Manual logged invocation | Passed |
 | Cron configuration | Configured |
-| First scheduled execution | Pending |
+| First observed scheduled execution | Launched; missing backup mount prevented copying |
+| Manual recovery backup (3 December) | Passed; 7.44 GB verified by checksum comparison |
+| Next scheduled execution after recovery | Pending |
 | Recovery test | Pending |
-| Missing-mount handling | Implemented; disconnect test pending |
+| Missing-mount handling | Observed working following an unexpected USB disconnect |
 
 ## Limitations
 
