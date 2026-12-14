@@ -136,6 +136,7 @@ The Acer laptop operates with its lid closed, using wired Gigabit Ethernet, two 
 | Day 6 | [Multi-Device Administration and Bash Automation](04-Media-Server-Deployment/Day-006-Multi-Device-Administration-and-Bash-Automation.md) | Completed |
 | Day 7 | [Storage Expansion and Backup Automation](04-Media-Server-Deployment/Day-007-Storage-Expansion-and-Backup-Automation.md) | Completed |
 | Day 8 | [Storage Reliability and Server Maintenance](04-Media-Server-Deployment/Day-008-Storage-Reliability-and-Server-Maintenance.md) | Completed |
+| Day 9 | [Media Server Health Check and Updates](04-Media-Server-Deployment/Day-009-Media-Server-Health-Check-and-Updates.md) | Completed |
 
 ### Automation
 
